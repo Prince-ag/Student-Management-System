@@ -4,8 +4,10 @@ import com.example.StudentManagementsystem.model.studentmodel;
 import org.springframework.stereotype.Service;
 import repository.studentrepository;
 
+import java.util.List;
+
 @Service
-public class studentservice {
+public class studentservice{
     private final studentrepository repository;
 
 
@@ -15,6 +17,25 @@ public class studentservice {
     // add student
     public studentmodel addStudent(studentmodel student ){
         return repository.save(student);
+    }
+    public List<studentmodel> getStudents(){
+        return repository.findAll();
+    }
+    public studentmodel updateStudent(String id,studentmodel student){
+        studentmodel existingStudent=repository.findById(id)
+                .orElseThrow(()->new RuntimeException("no students found"));
+        existingStudent.setAge(student.getAge());
+        existingStudent.setName(student.getName());
+        existingStudent.setEmail(student.getEmail());
+        return repository.save(existingStudent);
+
+    }
+    public studentmodel deleteStudent(String id){
+        studentmodel st=repository.findById(id)
+                .orElseThrow(()->new RuntimeException("student not found"));
+
+        repository.deleteById(id);
+        return st;
     }
 
 }
