@@ -1,6 +1,9 @@
+//import dto.StudentResponseDto;
+
 package service;
 
 import com.example.StudentManagementsystem.model.studentmodel;
+import dto.StudentResponseDto;
 import org.springframework.stereotype.Service;
 import repository.studentrepository;
 
@@ -37,5 +40,21 @@ public class studentservice{
         repository.deleteById(id);
         return st;
     }
+}
+//
+//public class studentservice{
+//    public StudentResponseDto addStudent(StudentRequestDto dto){
+//
+//    }
+//}
 
+public class StudentService {
+    public List<StudentResponseDto> getAllStudent() {
+        return repository.findAll().stream().map(s -> new StudentResponseDto(
+                s.getId(),
+                s.getName(),
+                s.getAge(),
+                s.getEmail()
+        )).toList();
+    }
 }
